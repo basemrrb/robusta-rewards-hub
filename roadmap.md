@@ -1,6 +1,7 @@
 # Requested improvements
-- [ ] ROBUSTA staging: verify backend isolation against original project metadata (blocked: original backend identifier not supplied).
-- [ ] After isolation verification only: restore signup trigger, seed existing default settings and three synthetic rewards; verify registration and report exact SQL. Do not seed purchase transactions or run load tests.
+- [x] ROBUSTA staging: verify backend isolation against the original identifier supplied by the user; tools and client configuration match the different staging identity.
+- [x] After isolation verification only: restore signup trigger and seed existing default settings and three synthetic rewards; registration verified through UI with one fictional customer. No purchase transactions or load tests.
+- [x] Finish read-only staging integration checks (5 live checks; 26 tests passed), verify seed replay without duplicates, and deliver the exact SQL implementation report.
 - [x] Speed up customer search, daily stamp checks, and statistics with targeted indexes.
 - [x] Show admin customers in batches of 15, with database search and load more.
 - [x] Verify granted stamp and redeemed reward totals; keep operation logs unchanged.

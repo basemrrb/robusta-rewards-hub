@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795973330447,
+      "tag": "0000_robusta_staging_registration_settings_rewards",
+      "breakpoints": true
+    }
+  ]
 }

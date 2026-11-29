@@ -41,3 +41,4 @@ use the editor.
 - Voucher expiration refunds and consumption lock the card before the voucher; the unique Refund ledger entry and status transition commit atomically to prevent races and double credits.
 - History and catalogue screens use bounded keyset pages via shared paging helpers; ranked customer cursors include the sort score, creation timestamp and ID to avoid deep offsets.
 - Customer card reads reconcile their expired vouchers; a SQL-only hourly job is the offline backstop, avoiding HTTP scheduling dependencies.
+- Staging database integration checks are explicit opt-in, read-only and pinned to the verified staging identity; they use an existing test session so routine tests cannot seed data or contact another backend.
