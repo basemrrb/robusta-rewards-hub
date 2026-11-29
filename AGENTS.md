@@ -42,3 +42,4 @@ use the editor.
 - History and catalogue screens use bounded keyset pages via shared paging helpers; ranked customer cursors include the sort score, creation timestamp and ID to avoid deep offsets.
 - Customer card reads reconcile their expired vouchers; a SQL-only hourly job is the offline backstop, avoiding HTTP scheduling dependencies.
 - Staging database integration checks are explicit opt-in, read-only and pinned to the verified staging identity; they use an existing test session so routine tests cannot seed data or contact another backend.
+- Staging account preparation is an operator-only script with strict backend identity and explicit opt-in guards; Auth Admin creates identities, privileged operator actions provision admin roles, and cashiers use the existing authenticated server function to preserve its role checks and audit trail. Credentials remain outside the repository in private temporary storage.

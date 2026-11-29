@@ -1,4 +1,5 @@
 # Requested improvements
+- [ ] Create and verify the approved 100 synthetic customers, 10 cashiers and 2 admins on isolated staging; preserve existing accounts and keep all transaction ledgers empty.
 - [x] ROBUSTA staging: verify backend isolation against the original identifier supplied by the user; tools and client configuration match the different staging identity.
 - [x] After isolation verification only: restore signup trigger and seed existing default settings and three synthetic rewards; registration verified through UI with one fictional customer. No purchase transactions or load tests.
 - [x] Finish read-only staging integration checks (5 live checks; 26 tests passed), verify seed replay without duplicates, and deliver the exact SQL implementation report.
