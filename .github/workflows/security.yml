@@ -1,0 +1,83 @@
+name: Automated Security Audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    name: Source Code Security
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan exposed secrets with Gitleaks
+        id: gitleaks
+        continue-on-error: true
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Scan source code with Semgrep
+        id: semgrep
+        continue-on-error: true
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/src" \
+            semgrep/semgrep \
+            semgrep scan \
+            --config auto \
+            --json \
+            --output /src/semgrep-report.json \
+            /src
+
+      - name: Scan dependencies with Trivy
+        id: trivy
+        continue-on-error: true
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: table
+          output: trivy-report.txt
+          severity: HIGH,CRITICAL
+          exit-code: "0"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Audit JavaScript dependencies with Bun
+        id: bun_audit
+        continue-on-error: true
+        run: bun audit --audit-level=high --json > bun-audit-report.json
+
+      - name: Upload security reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports
+          path: |
+            semgrep-report.json
+            trivy-report.txt
+            bun-audit-report.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Security scan summary
+        if: always()
+        run: |
+          echo "## Security Audit Results" >> "$GITHUB_STEP_SUMMARY"
+          echo "Gitleaks: ${{ steps.gitleaks.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Semgrep: ${{ steps.semgrep.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Trivy: ${{ steps.trivy.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Bun dependency audit: ${{ steps.bun_audit.outcome }}" >> "$GITHUB_STEP_SUMMARY"
