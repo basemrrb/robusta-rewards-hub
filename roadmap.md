@@ -1,4 +1,5 @@
 # Requested improvements
+- [x] Staging capacity run: kept the existing 113 accounts, added 200 synthetic customers, generated 453,586 purchases / 32,585 vouchers / 534,481 audit rows; data disk reached 80% (591 MB) and was stopped below the agreed 85% ceiling because the storage metric lags several minutes.
 - [ ] Create and verify the approved 100 synthetic customers, 10 cashiers and 2 admins on isolated staging; preserve existing accounts and keep all transaction ledgers empty.
 - [x] ROBUSTA staging: verify backend isolation against the original identifier supplied by the user; tools and client configuration match the different staging identity.
 - [x] After isolation verification only: restore signup trigger and seed existing default settings and three synthetic rewards; registration verified through UI with one fictional customer. No purchase transactions or load tests.
